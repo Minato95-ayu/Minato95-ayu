@@ -1,21 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none" viewBox="0 0 256 256">
   <defs>
-    <linearGradient id="aayu_bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="100%" stop-color="#052E2B"/>
+    <linearGradient id="aayu_bg_real" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070B"/>
+      <stop offset="100%" stop-color="#110407"/>
     </linearGradient>
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="4" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <linearGradient id="silver_edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="red_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
+    <!-- Strictly inset interior cavity of the 'A' (keeps a dark inner channel inside the silver bezel) -->
+    <clipPath id="a_cavity_clip">
+      <path d="M 106 41 L 150 41 L 210 201 L 170 201 L 157 164 L 99 164 L 86 201 L 46 201 Z M 128 64 L 101 148 L 155 148 Z" clip-rule="evenodd"/>
+    </clipPath>
+    <clipPath id="a_left_half">
+      <rect x="0" y="0" width="128" height="256"/>
+    </clipPath>
+    <clipPath id="a_right_half">
+      <rect x="128" y="0" width="128" height="256"/>
+    </clipPath>
   </defs>
-  <rect width="256" height="256" fill="url(#aayu_bg)" rx="60" stroke="#00F5D4" stroke-width="4"/>
-  <path d="M40 70 H90 V186 H40" stroke="#00F5D4" stroke-width="3" stroke-dasharray="4 4" opacity="0.4"/>
-  <path d="M216 70 H166 V186 H216" stroke="#00F5D4" stroke-width="3" stroke-dasharray="4 4" opacity="0.4"/>
-  <path d="M128 42 L68 200 H98 L114 154 H142 L158 200 H188 L128 42 Z" fill="#00F5D4" filter="url(#glow)"/>
-  <polygon points="128,88 119,126 137,126" fill="#0F172A"/>
-  <circle cx="128" cy="34" r="6" fill="#FFFFFF"/>
-  <circle cx="68" cy="200" r="5" fill="#00F5D4"/>
-  <circle cx="188" cy="200" r="5" fill="#00F5D4"/>
-  <text x="128" y="234" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, monospace" font-size="24" font-weight="900" fill="#00F5D4" text-anchor="middle" letter-spacing="4">AAYU</text>
+
+  <style>
+    @keyframes pcbPulse {
+      0%, 100% { opacity: 0.78; }
+      50% { opacity: 1; }
+    }
+    .pcb-glow { animation: pcbPulse 2.4s ease-in-out infinite; }
+  </style>
+
+  <!-- Obsidian Squircle -->
+  <rect width="256" height="256" rx="60" fill="url(#aayu_bg_real)" stroke="url(#silver_edge)" stroke-width="3.5"/>
+
+  <!-- Interior clipped cleanly inside dark bezel gutter -->
+  <g clip-path="url(#a_cavity_clip)">
+    <rect x="30" y="34" width="98" height="175" fill="#06070A"/>
+    <rect x="128" y="34" width="98" height="175" fill="#1E0408"/>
+
+    <!-- Left Half: Sculpted Biological Brain Gyri -->
+    <g clip-path="url(#a_left_half)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Shadow Base Folds -->
+      <g stroke="#94A3B8" stroke-width="8.5">
+        <path d="M 116 49 C 102 47, 98 60, 110 66 C 120 71, 95 79, 91 90 C 87 101, 108 106, 103 117"/>
+        <path d="M 103 117 C 87 118, 78 131, 93 139 C 105 145, 73 153, 68 166 C 63 179, 86 187, 81 196"/>
+        <path d="M 88 156 C 102 154, 114 156, 126 156"/>
+        <path d="M 55 194 C 66 184, 77 195, 86 186"/>
+      </g>
+      <!-- Bright Cortical Ridge Highlights -->
+      <g stroke="#FFFFFF" stroke-width="4.5">
+        <path d="M 116 49 C 102 47, 98 60, 110 66 C 120 71, 95 79, 91 90 C 87 101, 108 106, 103 117"/>
+        <path d="M 103 117 C 87 118, 78 131, 93 139 C 105 145, 73 153, 68 166 C 63 179, 86 187, 81 196"/>
+        <path d="M 88 156 C 102 154, 114 156, 126 156"/>
+        <path d="M 55 194 C 66 184, 77 195, 86 186"/>
+      </g>
+    </g>
+
+    <!-- Right Half: Glowing Crimson Silicon PCB & ICs -->
+    <g clip-path="url(#a_right_half)" filter="url(#red_glow)" class="pcb-glow">
+      <g stroke="#EF4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+        <path d="M 136 47 L 136 74 L 154 92 L 154 124"/>
+        <path d="M 146 56 L 165 75 L 165 108"/>
+        <path d="M 129 151 L 156 151 L 173 134 L 181 134"/>
+        <path d="M 129 156 L 161 156 L 194 189 L 194 196"/>
+        <path d="M 129 161 L 155 161 L 178 184 L 178 196"/>
+        <path d="M 150 112 L 169 131"/>
+      </g>
+      <rect x="145" y="45" width="11" height="11" rx="2" fill="#2A0508" stroke="#EF4444" stroke-width="1.8"/>
+      <rect x="150" y="96" width="11" height="11" rx="2" fill="#2A0508" stroke="#EF4444" stroke-width="1.8"/>
+      <rect x="184" y="162" width="11" height="11" rx="2" fill="#2A0508" stroke="#EF4444" stroke-width="1.8"/>
+      <circle cx="136" cy="47" r="3.6" fill="#FF3B30"/>
+      <circle cx="165" cy="108" r="3.6" fill="#FF3B30"/>
+      <circle cx="181" cy="134" r="3.6" fill="#FF3B30"/>
+      <circle cx="178" cy="196" r="4" fill="#FF3B30"/>
+      <circle cx="194" cy="196" r="4" fill="#FF3B30"/>
+    </g>
+  </g>
+
+  <!-- Crisp Silver Outer Bezel & Inner Window -->
+  <path d="M 103 34 L 153 34 L 220 208 L 165 208 L 152 170 L 104 170 L 91 208 L 36 208 Z" fill="none" stroke="url(#silver_edge)" stroke-width="5.5" stroke-linejoin="round"/>
+  <polygon points="128,74 109,144 147,144" fill="#05070B" stroke="url(#silver_edge)" stroke-width="4.5" stroke-linejoin="round"/>
+
+  <text x="128" y="238" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, monospace" font-size="21" font-weight="900" fill="#E2E8F0" text-anchor="middle" letter-spacing="4">AAYU</text>
 </svg>

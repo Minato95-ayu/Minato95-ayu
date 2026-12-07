@@ -165,7 +165,8 @@ flowchart TD
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧠 <a href="https://github.com/Minato95-ayu/INTENT-TO-SILICON">AAYU — INTENT-TO-SILICON</a> <code>CORE</code></h3>
+      <a href="https://github.com/Minato95-ayu/INTENT-TO-SILICON"><img src="./assets/aayu-logo.png" width="54" align="right" alt="AAYU Logo" /></a>
+      <h3><a href="https://github.com/Minato95-ayu/INTENT-TO-SILICON">AAYU — INTENT-TO-SILICON</a> <code>CORE</code></h3>
       <p><b>Single-File Systems Programming Language &amp; Silicon Runtime</b></p>
       <ul>
         <li><b>Dual Native Backend:</b> Lowers high-level intent IR directly to machine code via <b>LLVM</b> &amp; <b>Cranelift</b> + AOT binaries.</li>
@@ -263,7 +264,7 @@ flowchart TD
 <!-- Custom Flagship Squircle Badges -->
 <p align="center">
   <a href="https://github.com/Minato95-ayu/INTENT-TO-SILICON">
-    <img src="./assets/icon_aayu.svg" width="56" height="56" alt="AAYU" title="AAYU — Intent-to-Silicon Compiler (Rust + LLVM + Cranelift)" />
+    <img src="./assets/aayu-logo.png" width="56" height="56" alt="AAYU" title="AAYU — Intent-to-Silicon Compiler (Rust + LLVM + Cranelift)" />
   </a>
   &nbsp;&nbsp;
   <a href="https://github.com/Minato95-ayu/yellow-flash-os">
