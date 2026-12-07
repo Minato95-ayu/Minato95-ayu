@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1100 430" width="100%" height="100%">
+  <defs>
+    <linearGradient id="palantirBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05070C"/>
+      <stop offset="100%" stop-color="#090E17"/>
+    </linearGradient>
+
+    <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5D4" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00F5D4" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="neonIce" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", "Fira Code", Consolas, monospace; }
+
+    @keyframes edgeDash {
+      to { stroke-dashoffset: -48; }
+    }
+    @keyframes radarTurn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes nodeBreath {
+      0%, 100% { stroke-opacity: 0.45; }
+      50% { stroke-opacity: 0.95; }
+    }
+
+    .edge-flow { stroke-dasharray: 6 6; animation: edgeDash 2.6s linear infinite; }
+    .radar-arm { transform-origin: 965px 128px; animation: radarTurn 5s linear infinite; }
+    .node-pulse { animation: nodeBreath 3s ease-in-out infinite; }
+  </style>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="1096" height="426" rx="16" fill="url(#palantirBg)" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1.2"/>
+
+  <!-- Subtle Ontology Matrix Grid -->
+  <g stroke="#64748B" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="50" x2="1100" y2="50"/>
+    <line x1="0" y1="145" x2="820" y2="145"/>
+    <line x1="0" y1="240" x2="820" y2="240"/>
+    <line x1="0" y1="335" x2="820" y2="335"/>
+    <line x1="205" y1="50" x2="205" y2="426"/>
+    <line x1="410" y1="50" x2="410" y2="426"/>
+    <line x1="615" y1="50" x2="615" y2="426"/>
+    <line x1="820" y1="2" x2="820" y2="426"/>
+  </g>
+
+  <!-- Header Bar -->
+  <rect x="2" y="2" width="1096" height="44" rx="16" fill="#0B111C"/>
+  <rect x="2" y="30" width="1096" height="16" fill="#0B111C"/>
+  <line x1="2" y1="46" x2="1098" y2="46" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="1"/>
+
+  <text x="24" y="29" fill="#38BDF8" font-size="11.5" font-weight="700" letter-spacing="1.6" class="mono">
+    PALANTIR-STYLE FOUNDRY ONTOLOGY // MINATO95-AYU SYSTEMS TOPOLOGY
+  </text>
+  <text x="1074" y="29" fill="#10B981" font-size="10.5" font-weight="700" text-anchor="end" letter-spacing="1.2" class="mono">
+    15+ FLAGSHIPS · 1,425+ VERIFIED TESTS
+  </text>
+
+  <!-- ==================== ONTOLOGY EDGES + PACKET PULSES ==================== -->
+  <!-- Paths from Center (316/504) exact border-to-border to 4 Quadrants (240/580) -->
+  <path id="p1" d="M 316 205 C 280 185, 272 133, 240 133" fill="none" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6" class="edge-flow"/>
+  <path id="p2" d="M 504 205 C 540 185, 548 133, 580 133" fill="none" stroke="#00F5D4" stroke-opacity="0.55" stroke-width="1.6" class="edge-flow"/>
+  <path id="p3" d="M 316 258 C 280 278, 272 335, 240 335" fill="none" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.6" class="edge-flow"/>
+  <path id="p4" d="M 504 258 C 540 278, 548 335, 580 335" fill="none" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.6" class="edge-flow"/>
+
+  <!-- Moving Data Packets -->
+  <circle r="3.5" fill="#38BDF8" filter="url(#neonIce)">
+    <animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#p1" xlink:href="#p1"/></animateMotion>
+  </circle>
+  <circle r="3.5" fill="#00F5D4" filter="url(#neonIce)">
+    <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p2" xlink:href="#p2"/></animateMotion>
+  </circle>
+  <circle r="3.5" fill="#F59E0B" filter="url(#neonIce)">
+    <animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#p3" xlink:href="#p3"/></animateMotion>
+  </circle>
+  <circle r="3.5" fill="#A78BFA" filter="url(#neonIce)">
+    <animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p4" xlink:href="#p4"/></animateMotion>
+  </circle>
+
+  <!-- ==================== CENTRAL CORE NODE ==================== -->
+  <ellipse cx="410" cy="232" rx="115" ry="70" fill="url(#nodeGlow)"/>
+  <rect x="316" y="182" width="188" height="100" rx="12" fill="#0B1322" stroke="#00F5D4" stroke-width="1.6" class="node-pulse" filter="url(#neonIce)"/>
+  <text x="410" y="205" fill="#00F5D4" font-size="9.5" font-weight="700" text-anchor="middle" letter-spacing="1.4" class="mono">CORE KERNEL // RUST + LLVM</text>
+  <text x="410" y="232" fill="#FFFFFF" font-size="16" font-weight="800" text-anchor="middle" class="sans">INTENT-TO-SILICON</text>
+  <text x="410" y="252" fill="#94A3B8" font-size="10.5" text-anchor="middle" class="mono">AAYU Language · silicon-vm JIT</text>
+  <text x="410" y="270" fill="#10B981" font-size="10" font-weight="700" text-anchor="middle" class="mono">1,002/1,002 PASS · 2.23 ns/op</text>
+
+  <!-- ==================== QUADRANT 1: AI SECURITY ==================== -->
+  <rect x="28" y="76" width="212" height="114" rx="10" fill="#0B111C" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="42" y="98" fill="#38BDF8" font-size="9.5" font-weight="700" letter-spacing="1.2" class="mono">01 // AI &amp; AGENT SECURITY</text>
+  <text x="42" y="122" fill="#F8FAFC" font-size="14" font-weight="700" class="sans">Noteer · brain-os · Sentinel</text>
+  <text x="42" y="142" fill="#94A3B8" font-size="10.5" class="mono">• 0.771ms Tree-sitter CST Guard</text>
+  <text x="42" y="159" fill="#94A3B8" font-size="10.5" class="mono">• Meta Llama 3.2/3.3 + DPoP</text>
+  <text x="42" y="176" fill="#38BDF8" font-size="10" font-weight="700" class="mono">283/283 PASS · ReDoS-Immune</text>
+
+  <!-- ==================== QUADRANT 2: SYSTEMS & OS ==================== -->
+  <rect x="580" y="76" width="212" height="114" rx="10" fill="#0B111C" stroke="#00F5D4" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="594" y="98" fill="#00F5D4" font-size="9.5" font-weight="700" letter-spacing="1.2" class="mono">02 // BARE-METAL &amp; LABS</text>
+  <text x="594" y="122" fill="#F8FAFC" font-size="14" font-weight="700" class="sans">yellow-flash-os · KoeeO</text>
+  <text x="594" y="142" fill="#94A3B8" font-size="10.5" class="mono">• x86_64 Volatile-RAM Micro-OS</text>
+  <text x="594" y="159" fill="#94A3B8" font-size="10.5" class="mono">• Limine + QEMU Zero-Disk Trace</text>
+  <text x="594" y="176" fill="#00F5D4" font-size="10" font-weight="700" class="mono">3D WebGL CAD · 12ms Cold Start</text>
+
+  <!-- ==================== QUADRANT 3: DATA & FINTECH ==================== -->
+  <rect x="28" y="278" width="212" height="114" rx="10" fill="#0B111C" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="42" y="300" fill="#F59E0B" font-size="9.5" font-weight="700" letter-spacing="1.2" class="mono">03 // DATA, HFT &amp; LEDGER</text>
+  <text x="42" y="324" fill="#F8FAFC" font-size="14" font-weight="700" class="sans">liquid-data · apex-hft · ledger</text>
+  <text x="42" y="344" fill="#94A3B8" font-size="10.5" class="mono">• 7-Layer Molecular Sharding</text>
+  <text x="42" y="361" fill="#94A3B8" font-size="10.5" class="mono">• CAS Order Book &amp; Neural PoUW</text>
+  <text x="42" y="378" fill="#F59E0B" font-size="10" font-weight="700" class="mono">81/81 PASS · 100% Self-Healing</text>
+
+  <!-- ==================== QUADRANT 4: QUANTUM & PRODUCT ==================== -->
+  <rect x="580" y="278" width="212" height="114" rx="10" fill="#0B111C" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+  <text x="594" y="300" fill="#A78BFA" font-size="9.5" font-weight="700" letter-spacing="1.2" class="mono">04 // QUANTUM &amp; ECOSYSTEM</text>
+  <text x="594" y="324" fill="#F8FAFC" font-size="14" font-weight="700" class="sans">quantum-sim · EUREKA · Adumate</text>
+  <text x="594" y="344" fill="#94A3B8" font-size="10.5" class="mono">• BB84 QKD, Grover, Teleportation</text>
+  <text x="594" y="361" fill="#94A3B8" font-size="10.5" class="mono">• Topptic IDE · NewsInSec · Mobile</text>
+  <text x="594" y="378" fill="#A78BFA" font-size="10" font-weight="700" class="mono">59/59 PASS · 100% Fidelity</text>
+
+  <!-- ==================== RIGHT TELEMETRY SIDEBAR ==================== -->
+  <g transform="translate(840, 62)">
+    <text x="125" y="14" fill="#94A3B8" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1.4" class="mono">LIVE THREAT &amp; VERIFY RADAR</text>
+
+    <!-- Compact Palantir Radar Scope -->
+    <circle cx="125" cy="86" r="56" fill="#060A12" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1"/>
+    <circle cx="125" cy="86" r="38" fill="none" stroke="#38BDF8" stroke-opacity="0.2" stroke-width="1"/>
+    <circle cx="125" cy="86" r="19" fill="none" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1"/>
+    <line x1="65" y1="86" x2="185" y2="86" stroke="#38BDF8" stroke-opacity="0.18" stroke-dasharray="2 3"/>
+    <line x1="125" y1="26" x2="125" y2="146" stroke="#38BDF8" stroke-opacity="0.18" stroke-dasharray="2 3"/>
+
+    <!-- Rotating Sweep Line -->
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="0 125 86" to="360 125 86" dur="4.5s" repeatCount="indefinite"/>
+      <path d="M 125 86 L 181 86 A 56 56 0 0 0 165 46 Z" fill="#00F5D4" fill-opacity="0.16"/>
+      <line x1="125" y1="86" x2="181" y2="86" stroke="#00F5D4" stroke-width="1.6" filter="url(#neonIce)"/>
+    </g>
+
+    <circle cx="148" cy="64" r="3" fill="#10B981" filter="url(#neonIce)"/>
+    <circle cx="96" cy="102" r="3" fill="#38BDF8" filter="url(#neonIce)"/>
+    <circle cx="142" cy="112" r="3" fill="#F59E0B" filter="url(#neonIce)"/>
+
+    <!-- Verified Benchmark Ledger -->
+    <g transform="translate(0, 166)" class="mono" font-size="10">
+      <rect x="0" y="0" width="242" height="178" rx="8" fill="#070B13" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+      <text x="12" y="22" fill="#64748B">ENGINE TELEMETRY</text>
+      <text x="230" y="22" fill="#10B981" text-anchor="end" font-weight="700">NOMINAL</text>
+      <line x1="12" y1="30" x2="230" y2="30" stroke="#FFFFFF" stroke-opacity="0.06"/>
+
+      <text x="12" y="52" fill="#94A3B8">Noteer CST P50</text>
+      <text x="230" y="52" fill="#38BDF8" text-anchor="end" font-weight="700">0.771 ms</text>
+
+      <text x="12" y="76" fill="#94A3B8">Silicon-VM JIT</text>
+      <text x="230" y="76" fill="#00F5D4" text-anchor="end" font-weight="700">2.23 ns/op</text>
+
+      <text x="12" y="100" fill="#94A3B8">AAYU Core Suite</text>
+      <text x="230" y="100" fill="#10B981" text-anchor="end" font-weight="700">1,002 PASS</text>
+
+      <text x="12" y="124" fill="#94A3B8">Liquid Data Heal</text>
+      <text x="230" y="124" fill="#F59E0B" text-anchor="end" font-weight="700">20 / 20 BIT</text>
+
+      <text x="12" y="148" fill="#94A3B8">Quantum Fidelity</text>
+      <text x="230" y="148" fill="#A78BFA" text-anchor="end" font-weight="700">59 / 59 OK</text>
+
+      <text x="12" y="168" fill="#64748B" font-size="9">ONTOLOGY SYNC: MINATO95-AYU</text>
+    </g>
+  </g>
+</svg>
